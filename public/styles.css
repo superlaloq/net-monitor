@@ -65,6 +65,20 @@ th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spa
 .empty { color: var(--muted); padding: 24px 0; }
 .help-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .help-grid .card p { margin: 0; color: var(--muted); line-height: 1.55; }
+.traffic-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, .7fr); gap: 16px; }
+.card-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.card-heading p { margin: -7px 0 14px; color: var(--muted); font-size: 12px; }
+.ip-load-list { display: grid; gap: 13px; }
+.ip-load-row { display: grid; grid-template-columns: 150px minmax(120px, 1fr) 150px; align-items: center; gap: 12px; }
+.ip-load-label { display: grid; gap: 2px; }
+.ip-load-label strong { font-family: monospace; font-size: 12px; }
+.ip-load-label span { color: var(--muted); font-size: 10px; text-transform: uppercase; }
+.ip-load-track { height: 13px; display: flex; overflow: hidden; border-radius: 4px; background: var(--bg); border: 1px solid var(--line); }
+.ip-load-rx { display: block; height: 100%; background: #5b67e8; }
+.ip-load-tx { display: block; height: 100%; background: #38bdf8; }
+.ip-load-values { display: flex; justify-content: flex-end; gap: 8px; font-family: monospace; font-size: 11px; }
+.ip-load-values .download { color: #5b67e8; }
+.ip-load-values .upload { color: #1687b1; }
 
 @media (max-width: 900px) {
   body { grid-template-columns: 72px 1fr; }
@@ -77,6 +91,8 @@ th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spa
   .theme-toggle { font-size: 0; }
   .grid-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .help-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .traffic-layout { grid-template-columns: 1fr; }
+  .ip-load-row { grid-template-columns: 120px minmax(100px, 1fr) 140px; }
 }
 @media (max-width: 560px) {
   body { display: block; }
@@ -92,4 +108,6 @@ th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spa
   .primary-button { font-size: 0; width: 42px; height: 42px; }
   .primary-button span { font-size: 18px; }
   .grid-kpis, .help-grid { grid-template-columns: 1fr 1fr; }
+  .ip-load-row { grid-template-columns: 1fr; gap: 6px; }
+  .ip-load-values { justify-content: flex-start; }
 }

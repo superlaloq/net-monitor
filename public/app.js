@@ -70,6 +70,27 @@ function renderLogs(logs) {
 function renderTraffic(status) {
   const rx = status.traffic?.rxPerSecond || 0;
   const tx = status.traffic?.txPerSecond || 0;
+  const ipTraffic = status.ipTraffic || [];
+  const largest = Math.max(...ipTraffic.map((item) => item.rxPerSecond + item.txPerSecond), 1);
+
+  const ipRows = ipTraffic.length
+    ? ipTraffic.map((item) => {
+        const total = item.rxPerSecond + item.txPerSecond;
+        const width = Math.max(2, Math.round((total / largest) * 100));
+        const rxWidth = total ? Math.round((item.rxPerSecond / total) * width) : 0;
+        const txWidth = Math.max(0, width - rxWidth);
+        return `
+          <div class="ip-load-row">
+            <div class="ip-load-label"><strong>${item.ip}</strong><span>${item.state}</span></div>
+            <div class="ip-load-track" title="Carga estimada: ${formatBytes(total)}">
+              <span class="ip-load-rx" style="width:${rxWidth}%"></span>
+              <span class="ip-load-tx" style="width:${txWidth}%"></span>
+            </div>
+            <div class="ip-load-values"><span class="download">↓ ${formatBytes(item.rxPerSecond)}</span><span class="upload">↑ ${formatBytes(item.txPerSecond)}</span></div>
+          </div>`;
+      }).join("")
+    : '<p class="empty">No hay IP remotas visibles en esta captura.</p>';
+
   content.innerHTML = `
     <div class="grid grid-kpis">
       <article class="card"><div class="kpi-label">Descarga actual</div><div class="kpi-value">${formatBytes(rx)}</div></article>
@@ -77,7 +98,13 @@ function renderTraffic(status) {
       <article class="card"><div class="kpi-label">Umbral humano</div><div class="kpi-value">${formatBytes(status.threshold)}</div></article>
       <article class="card"><div class="kpi-label">Velocidad relativa</div><div class="kpi-value">${Math.round(status.ratio * 100)}%</div></article>
     </div>
-    <article class="card" style="margin-top:16px"><h3>Velocidad comparada</h3><div class="chart"><div class="bar" style="height:${Math.min(100, status.ratio * 50)}%"><span>Actual</span></div><div class="bar" style="height:${Math.min(100, status.baselineRx / status.threshold * 100)}%; background:#9ca8c5"><span>Histórico</span></div></div></article>`;
+    <div class="traffic-layout" style="margin-top:16px">
+      <article class="card ip-load-card">
+        <div class="card-heading"><div><h3>Carga por IP</h3><p>La versión actual reparte el tráfico agregado entre las IP remotas visibles. Las barras son una estimación clara, no una medición certificada por dispositivo.</p></div><span class="badge warning">Estimación</span></div>
+        <div class="ip-load-list">${ipRows}</div>
+      </article>
+      <article class="card"><h3>Velocidad comparada</h3><div class="chart"><div class="bar" style="height:${Math.min(100, status.ratio * 50)}%"><span>Actual</span></div><div class="bar" style="height:${Math.min(100, status.baselineRx / status.threshold * 100)}%; background:#9ca8c5"><span>Histórico</span></div></div></article>
+    </div>`;
 }
 
 function renderIps(status) {
@@ -97,6 +124,7 @@ function renderHelp() {
       <article class="card"><h3>Interfaces de red</h3><p>Miden qué adaptadores tiene el equipo y qué dirección IPv4 usa cada uno. Las IP propias se consideran conocidas.</p></article>
       <article class="card"><h3>IP detectadas</h3><p>Proceden de <code>ip neigh</code> y <code>ss</code>. Una IP desconocida queda en observación hasta que también cumpla el criterio de volumen.</p></article>
       <article class="card"><h3>Tráfico recibido y enviado</h3><p>Se leen los contadores acumulados de <code>/proc/net/dev</code>. La aplicación calcula la diferencia desde la captura anterior y la convierte en bytes por segundo.</p></article>
+      <article class="card"><h3>Carga por IP</h3><p>Esta fase reparte el tráfico agregado entre las IP remotas visibles. Las barras son una estimación clara, no una medición certificada por dispositivo.</p></article>
       <article class="card"><h3>Umbral de 4 MiB/s</h3><p>Es una referencia básica fija de esta fase. Si una IP desconocida coincide con velocidad superior al umbral, el estado pasa a crítico.</p></article>
       <article class="card"><h3>Histórico mensual</h3><p>Se guarda el máximo de IP únicas y tráfico observado durante el mes. La referencia muestra la media de hasta tres meses previos; antes usa 1 MiB/s.</p></article>
       <article class="card"><h3>Cómo se decide</h3><p>Primero se clasifican las IP. Después se suma entrada y salida. Solo si hay IP desconocida y el volumen supera el límite se activa la alarma.</p></article>

@@ -159,6 +159,22 @@ async function getStatus() {
   const interfaces = await getNetworkInterfaces();
   const ips = await getConnectedIps();
   const traffic = await getInterfaceBytes();
+
+  // La versión básica no puede atribuir bytes a una IP mediante /proc/net/dev.
+  // Mientras no exista medición por proceso/IP, reparte la carga visible de
+  // forma uniforme entre las IP remotas detectadas y lo marca como estimación.
+  const visibleIps = ips.filter((ip) => !knownIps.has(ip.ip));
+  const ipCount = Math.max(visibleIps.length, 1);
+  const ipTraffic = visibleIps.map((ip) => ({
+    ip: ip.ip,
+    mac: ip.mac,
+    interface: ip.interface,
+    state: ip.state,
+    rxPerSecond: Math.round(traffic.rxPerSecond / ipCount),
+    txPerSecond: Math.round(traffic.txPerSecond / ipCount),
+    estimated: true,
+  })).sort((a, b) => (b.rxPerSecond + b.txPerSecond) - (a.rxPerSecond + a.txPerSecond));
+
   ensureMonthlySnapshot(ips, traffic);
 
   const history = readJson(HISTORY_FILE, []);
@@ -200,6 +216,8 @@ async function getStatus() {
     timestamp: new Date().toISOString(),
     interfaces,
     traffic,
+    ipTraffic,
+    trafficAttribution: "estimated",
     ips,
     unknownIps: unknown,
     threshold: humanVolumeThreshold,

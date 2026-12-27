@@ -59,6 +59,7 @@ Estas reglas son heurísticas locales y conservadoras. La identificación de una
 - Funciona mejor en Linux y requiere acceso a `/proc/net/dev`.
 - `ip neigh` y `ss` pueden no existir o requerir permisos adicionales.
 - Las medidas agregadas no atribuyen por separado los bytes a cada IP.
+- “Carga por IP” reparte proporcionalmente el tráfico agregado entre las IP visibles; es una estimación hasta integrar medición por proceso/IP.
 - El descubrimiento depende del estado ARP/vecinos y de las conexiones visibles.
 - El umbral fijo no se adapta automáticamente al entorno.
 - El histórico es local y no sincroniza equipos.
