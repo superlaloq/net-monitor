@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'"
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <title>SlQ_NetMonitor v1.0</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand"><img class="brand-icon" src="/icon.svg" alt="SlQ NetMonitor" /><strong>SlQ_NetMonitor</strong></div>
+      <nav>
+        <button class="nav-item active" data-view="welcome"><span>⌂</span> Bienvenida</button>
+        <button class="nav-item" data-view="status"><span>◉</span> Estado</button>
+        <button class="nav-item" data-view="logs"><span>≡</span> Ver logs</button>
+        <button class="nav-item" data-view="traffic"><span>↗</span> Tráfico actual</button>
+        <button class="nav-item" data-view="ips"><span>◎</span> IP conectadas</button>
+        <button class="nav-item" data-view="history"><span>◷</span> Histórico mensual</button>
+        <button class="nav-item" data-view="help"><span>?</span> Ayuda</button>
+      </nav>
+      <div class="sidebar-credit"><small>v1.0 · Desarrollador</small><a href="https://github.com/superlaloq" target="_blank" rel="noopener noreferrer">SlQ</a></div>
+      <button id="themeToggle" class="theme-toggle">◐ Tema</button>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SlQ_NetMonitor v1.0 · análisis básico</p>
+          <h1 id="viewTitle">Bienvenida</h1>
+        </div>
+        <button id="scanButton" class="primary-button"><span>↻</span> Ejecutar escaneo</button>
+      </header>
+
+      <section id="content"></section>
+
+      <footer class="developer-footer">Desarrollado por <a href="https://github.com/superlaloq" target="_blank" rel="noopener noreferrer">SlQ</a> · MIT License</footer>
+    </main>
+
+    <div id="toast" class="toast" role="status"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

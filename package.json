@@ -1,0 +1,29 @@
+{
+  "name": "slq-net-monitor",
+  "version": "1.0.0",
+  "description": "SlQ_NetMonitor v1.0 - monitor local básico de tráfico y actividad de IP",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "dev": "nodemon --exec node server.js"
+  },
+  "keywords": ["network", "monitoring", "traffic", "security", "slq"],
+  "author": "SlQ <https://github.com/superlaloq>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/superlaloq/net-monitor.git"
+  },
+  "homepage": "https://github.com/superlaloq/net-monitor#readme",
+  "bugs": {
+    "url": "https://github.com/superlaloq/net-monitor/issues"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
